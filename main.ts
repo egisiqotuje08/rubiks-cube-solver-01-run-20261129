@@ -1041,8 +1041,8 @@ for (const m of moves) applyMove(replay, m);
 return isSolved(replay);
 }
 const moveName = (m) => FACES[(m / 3) | 0] + ['', '2', "'"][m % 3];
-const TOTAL_NODES = 38_000_000;
-const PASS1_PER_ORIENTATION = 100_000;
+const TOTAL_NODES = 44_000_000;
+const PASS1_PER_ORIENTATION = 120_000;
 const DEEP_CAP = 12_000_000;
 const RETRY_NODES = 40_000_000;
 const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
@@ -1126,10 +1126,10 @@ const cube = cubes[idx];
 if (cube.bestLen < 18) continue;
 if (deepRank === 0) {
 const o2 = cube.ori[2];
-if (!o2.proven) runOrientation(cube, o2, Math.min(remaining(), 38000000), Math.min(cube.bestLen, o2.bestLen) - 1);
+if (!o2.proven) runOrientation(cube, o2, Math.min(remaining(), 30000000), Math.min(cube.bestLen, o2.bestLen) - 1);
 } else {
 const top = rankedOri(cube).filter(r => !r.o.proven)[0];
-if (top) runOrientation(cube, top.o, Math.min(remaining(), 8000000), Math.min(cube.bestLen, top.o.bestLen) - 1);
+if (top) runOrientation(cube, top.o, Math.min(remaining(), 6000000), Math.min(cube.bestLen, top.o.bestLen) - 1);
 }
 deepRank++;
 }
