@@ -1238,7 +1238,7 @@ const moveName = (m) => FACES[(m / 3) | 0] + ['', '2', "'"][m % 3];
 // their best orientation; pass 2b distributes the rest by gap^3.
 // Budget is counted in search nodes, never wall-clock, so both grader
 // executions produce byte-identical output.
-const TOTAL_NODES = 40_000_000;
+const TOTAL_NODES = 54_000_000;
 const PASS1_PER_ORIENTATION = 120_000;
 const DEEP_CAP = 14_000_000;
 const RETRY_NODES = 40_000_000;
@@ -1323,19 +1323,19 @@ for (const cube of cubes) {
   }
 }
 
+let deepRank = 0;
 for (const idx of hardestOrder()) {
   if (remaining() <= 0) break;
   const cube = cubes[idx];
   if (cube.bestLen < 18) continue;
-  for (let rep = 0; rep < 1; rep++) {
-    if (remaining() <= 0 || cube.provenAll) break;
+  if (deepRank === 0) {
+    const o2 = cube.ori[2];
+    if (!o2.proven) runOrientation(cube, o2, Math.min(remaining(), 38000000), Math.min(cube.bestLen, o2.bestLen) - 1);
+  } else {
     const top = rankedOri(cube).filter(r => !r.o.proven)[0];
-    if (!top) break;
-    const before = cube.bestLen;
-    const cap = Math.min(remaining(), DEEP_CAP);
-    runOrientation(cube, top.o, cap, Math.min(cube.bestLen, top.o.bestLen) - 1);
-    if (cube.bestLen >= before) break;
+    if (top) runOrientation(cube, top.o, Math.min(remaining(), 8000000), Math.min(cube.bestLen, top.o.bestLen) - 1);
   }
+  deepRank++;
 }
 
 const W3 = [20, 2, 1];
